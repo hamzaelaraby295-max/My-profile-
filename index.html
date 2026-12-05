@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamza Elaraby — AI Training & Arabic Language Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --c-ink: #051F20;
+      --c-forest: #0B2B26;
+      --c-pine: #163832;
+      --c-spruce: #235347;
+      --c-sage: #8EB69B;
+      --c-mint: #DAF1DE;
+
+      --bg-page: var(--c-mint);
+      --bg-elevated: rgba(255, 255, 255, 0.35);
+      --text-primary: var(--c-ink);
+      --text-secondary: var(--c-pine);
+      --text-muted: var(--c-spruce);
+      --border-subtle: rgba(22, 56, 50, 0.16);
+      --border-strong: rgba(5, 31, 32, 0.32);
+      --accent-solid: var(--c-spruce);
+      --accent-text: var(--c-mint);
+      --tag-bg: rgba(35, 83, 71, 0.1);
+      --tag-border: rgba(35, 83, 71, 0.22);
+    }
+
+    body.dark-mode {
+      --bg-page: var(--c-ink);
+      --bg-elevated: rgba(11, 43, 38, 0.72);
+      --text-primary: var(--c-mint);
+      --text-secondary: var(--c-sage);
+      --text-muted: rgba(218, 241, 222, 0.72);
+      --border-subtle: rgba(142, 182, 155, 0.18);
+      --border-strong: rgba(142, 182, 155, 0.36);
+      --accent-solid: var(--c-sage);
+      --accent-text: var(--c-ink);
+      --tag-bg: rgba(142, 182, 155, 0.1);
+      --tag-border: rgba(142, 182, 155, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4.5rem;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--c-spruce);
+    }
+
+    body.dark-mode .status-dot {
+      background-color: var(--c-sage);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.38rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background-color: var(--tag-bg);
+    }
+
+    /* Header / Intro */
+    header {
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    html[dir="rtl"] .eyebrow {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    html[dir="rtl"] h1 {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 64ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .contact-item:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .copy-hint {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 1.5rem 2rem;
+      align-items: start;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding-top: 0.2rem;
+    }
+
+    html[dir="rtl"] .section-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .section-body p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Focus Areas List */
+    .focus-list {
+      list-style: none;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .focus-item {
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .focus-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .focus-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .focus-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills Pills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 0.85rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 4px;
+      background-color: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--text-primary);
+    }
+
+    /* Key-value rows (Education, Languages, Tools) */
+    .meta-table {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .meta-main {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    .meta-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Honest Readiness Note */
+    .readiness-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .readiness-box p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent-solid);
+      color: var(--accent-text);
+      text-decoration: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 640px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .meta-row {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
+    @media print {
+      .topbar, .btn-primary, .copy-hint {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #051F20 !important;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      section {
+        padding: 1.25rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Utility Bar -->
+    <div class="topbar">
+      <div class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-en="Available for Entry-Level & Remote AI Data Roles" data-ar="متاح لفرص التدريب والعمل عن بُعد في بيانات الذكاء الاصطناعي">
+          Available for Entry-Level & Remote AI Data Roles
+        </span>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn-ghost" id="langToggle" aria-label="Switch language">العربية</button>
+        <button type="button" class="btn-ghost" id="themeToggle" aria-label="Toggle color theme">Dark</button>
+        <button type="button" class="btn-ghost" onclick="window.print()" data-en="Print / Save PDF" data-ar="طباعة / حفظ PDF">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="eyebrow" data-en="Entry-Level AI Training · Arabic Audio & Text Review" data-ar="تدريب الذكاء الاصطناعي (مستوى مبتدئ) · مراجعة النصوص والصوتيات العربية">
+        Entry-Level AI Training · Arabic Audio & Text Review
+      </div>
+      <h1 data-en="Hamza Muhammad Elaraby" data-ar="حمزة محمد محمد العربي">
+        Hamza Muhammad Elaraby
+      </h1>
+      <p class="lead" data-en="Computer Science student and native Arabic speaker based in Alexandria, focused on accurate language evaluation, audio transcription, and structured data tasks for AI systems." data-ar="طالب علوم حاسب ومتحدث أصلي للغة العربية من الإسكندرية، أركز على تقييم المحتوى اللغوي بدقة، والتفريغ الصوتي، ومهام البيانات المنظمة لتدريب نماذج الذكاء الاصطناعي.">
+        Computer Science student and native Arabic speaker based in Alexandria, focused on accurate language evaluation, audio transcription, and structured data tasks for AI systems.
+      </p>
+
+      <div class="contact-strip">
+        <span data-en="Alexandria, Egypt" data-ar="الإسكندرية، مصر">Alexandria, Egypt</span>
+        <span>·</span>
+        <button type="button" class="contact-item" onclick="copyText('hamzathecreator@gmail.com', this)">
+          <span>hamzathecreator@gmail.com</span>
+          <span class="copy-hint" data-en="Copy" data-ar="نسخ">Copy</span>
+        </button>
+        <span>·</span>
+        <button type="button" class="contact-item" onclick="copyText('01273568689', this)" dir="ltr">
+          <span>01273568689</span>
+          <span class="copy-hint" data-en="Copy" data-ar="نسخ">Copy</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Profile & Objective -->
+    <section>
+      <div class="section-grid">
+        <h2 class="section-label" data-en="Profile & Goal" data-ar="نبذة وهدف مهني">Profile & Goal</h2>
+        <div class="section-body">
+          <p data-en="I am an entry-level candidate looking to contribute to Arabic AI data projects, voice recording initiatives, audio transcription, and text quality review. As a native Arabic speaker with intermediate (B1) English proficiency, I bring careful reading habits, structured internet research, and dependable attention to written guidelines." data-ar="أتطلع للانضمام إلى مشاريع بيانات الذكاء الاصطناعي باللغة العربية، بما يشمل التسجيل الصوتي، والتفريغ النصي، ومراجعة جودة النصوص. بصفتي متحدثاً أصلياً للعربية مع مستوى متوسط (B1) في الإنجليزية، أعتمد على القراءة الدقيقة، والبحث المنظم عبر الإنترنت، والالتزام التام بتعليمات كل مشروع.">
+            I am an entry-level candidate looking to contribute to Arabic AI data projects, voice recording initiatives, audio transcription, and text quality review. As a native Arabic speaker with intermediate (B1) English proficiency, I bring careful reading habits, structured internet research, and dependable attention to written guidelines.
+          </p>
+          <p data-en="My immediate goal is to support high-accuracy language datasets while building hands-on experience in annotation workflows and model output evaluation." data-ar="هدفي الحالي هو المساهمة في بناء مجموعات بيانات لغوية عالية الدقة، مع اكتساب خبرة عملية مستمرة في مسارات تصنيف البيانات وتقييم مخرجات النماذج اللغوية.">
+            My immediate goal is to support high-accuracy language datasets while building hands-on experience in annotation workflows and model output evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas of Work / Interest -->
+    <section>
+      <div class="section-grid">
+        <h2 class="section-label" data-en="Focus Areas" data-ar="مجالات العمل">Focus Areas</h2>
+        <div class="section-body">
+          <ul class="focus-list">
+            <li class="focus-item">
+              <div class="focus-title" data-en="Text Review & Language Quality Checking" data-ar="مراجعة النصوص وفحص الجودة اللغوية">Text Review & Language Quality Checking</div>
+              <div class="focus-desc" data-en="Proofreading Arabic text for clarity, grammar, spelling accuracy, and natural phrasing according to project rubrics." data-ar="تدقيق النصوص العربية من حيث الوضوح، وسلامة القواعد والإملاء، وطبيعة الصياغة وفق معايير التقييم المحددة.">Proofreading Arabic text for clarity, grammar, spelling accuracy, and natural phrasing according to project rubrics.</div>
+            </li>
+            <li class="focus-item">
+              <div class="focus-title" data-en="Arabic Audio Recording & Voice Collection" data-ar="التسجيل الصوتي وجمع البيانات الصوتية بالعربية">Arabic Audio Recording & Voice Collection</div>
+              <div class="focus-desc" data-en="Clear, consistent native Arabic speech recording for voice recognition and speech synthesis datasets." data-ar="تسجيل مقاطع صوتية واضحة ومتسقة باللغة العربية لدعم نماذج التعرف على الصوت وتحويل النص إلى كلام.">Clear, consistent native Arabic speech recording for voice recognition and speech synthesis datasets.</div>
+            </li>
+            <li class="focus-item">
+              <div class="focus-title" data-en="Audio Transcription" data-ar="التفريغ الصوتي (Transcription)">Audio Transcription</div>
+              <div class="focus-desc" data-en="Converting spoken Arabic audio into accurate, properly punctuated written transcripts." data-ar="تحويل التسجيلات الصوتية العربية إلى نصوص مكتوبة بدقة مع مراعاة علامات الترقيم وتفاصيل النطق.">Converting spoken Arabic audio into accurate, properly punctuated written transcripts.</div>
+            </li>
+            <li class="focus-item">
+              <div class="focus-title" data-en="AI Data Training & Annotation" data-ar="تدريب بيانات الذكاء الاصطناعي والتصنيف">AI Data Training & Annotation</div>
+              <div class="focus-desc" data-en="Following step-by-step labeling instructions, verifying facts through web research, and evaluating AI-generated responses." data-ar="اتباع تعليمات التصنيف خطوة بخطوة، والتحقق من المعلومات عبر البحث، وتقييم إجابات نماذج الذكاء الاصطناعي.">Following step-by-step labeling instructions, verifying facts through web research, and evaluating AI-generated responses.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills -->
+    <section>
+      <div class="section-grid">
+        <h2 class="section-label" data-en="Core Skills" data-ar="المهارات الأساسية">Core Skills</h2>
+        <div class="section-body">
+          <div class="skills-wrap">
+            <span class="skill-tag" data-en="Arabic Writing & Proofreading" data-ar="الكتابة والتدقيق اللغوي بالعربية">Arabic Writing & Proofreading</span>
+            <span class="skill-tag" data-en="Internet Research & Fact Gathering" data-ar="البحث عبر الإنترنت وجمع المعلومات">Internet Research & Fact Gathering</span>
+            <span class="skill-tag" data-en="Attention to Written Details" data-ar="الانتباه للتفاصيل الكتابية">Attention to Written Details</span>
+            <span class="skill-tag" data-en="Following Task Guidelines" data-ar="الالتزام الدقيق بتعليمات المهام">Following Task Guidelines</span>
+            <span class="skill-tag" data-en="Intermediate Computer Skills" data-ar="مهارات حاسوب متوسطة">Intermediate Computer Skills</span>
+            <span class="skill-tag" data-en="Google Gemini Familiarity" data-ar="إلمام عملي بأداة Google Gemini">Google Gemini Familiarity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Languages -->
+    <section>
+      <div class="section-grid">
+        <h2 class="section-label" data-en="Background" data-ar="التعليم واللغات">Background</h2>
+        <div class="section-body">
+          <div class="meta-table">
+            <div class="meta-row">
+              <div>
+                <div class="meta-main" data-en="Computer Science — Senior 2" data-ar="علوم الحاسب — الفرقة الثانية (Senior 2)">Computer Science — Senior 2</div>
+                <div class="meta-sub" data-en="Currently Studying" data-ar="طالب حالي">Currently Studying</div>
+              </div>
+              <div class="meta-sub" data-en="Academic Track" data-ar="المسار الدراسي">Academic Track</div>
+            </div>
+
+            <div class="meta-row">
+              <div>
+                <div class="meta-main" data-en="Arabic" data-ar="اللغة العربية">Arabic</div>
+                <div class="meta-sub" data-en="Native Speaker (Reading, Writing, Audio)" data-ar="اللغة الأم (قراءة، كتابة، وتسجيل صوتي)">Native Speaker (Reading, Writing, Audio)</div>
+              </div>
+              <div class="meta-sub" data-en="Native" data-ar="اللغة الأم">Native</div>
+            </div>
+
+            <div class="meta-row">
+              <div>
+                <div class="meta-main" data-en="English" data-ar="اللغة الإنجليزية">English</div>
+                <div class="meta-sub" data-en="Reading documentation, guidelines & basic communication" data-ar="فهم التعليمات والوثائق والتواصل الأساسي">Reading documentation, guidelines & basic communication</div>
+              </div>
+              <div class="meta-sub">B1 (Intermediate)</div>
+            </div>
+
+            <div class="meta-row">
+              <div>
+                <div class="meta-main" data-en="AI Tools" data-ar="أدوات الذكاء الاصطناعي">AI Tools</div>
+                <div class="meta-sub" data-en="Practical prompt & output review familiarity" data-ar="خبرة عملية في التعامل مع الأوامر ومراجعة المخرجات">Practical prompt & output review familiarity</div>
+              </div>
+              <div class="meta-sub">Google Gemini</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Status Note -->
+    <section>
+      <div class="section-grid">
+        <h2 class="section-label" data-en="Experience Note" data-ar="ملاحظة الخبرة">Experience Note</h2>
+        <div class="section-body">
+          <div class="readiness-box">
+            <p data-en="Entry-level candidate with no formal corporate experience or commercial certifications listed yet. Ready to complete qualification assessments, sample annotation tasks, and onboarding guidelines with full accuracy." data-ar="مرشح في بداية المسار المهني (بدون خبرة شركات سابقة أو شهادات مهنية مسجلة حالياً). مستعد تماماً لاجتياز اختبارات القبول، وتنفيذ مهام التقييم التجريبية، والالتزام بمعايير الجودة المطلوبة بدقة.">
+              Entry-level candidate with no formal corporate experience or commercial certifications listed yet. Ready to complete qualification assessments, sample annotation tasks, and onboarding guidelines with full accuracy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span data-en="Hamza Muhammad Elaraby · Alexandria, Egypt" data-ar="حمزة محمد العربي · الإسكندرية، مصر">Hamza Muhammad Elaraby · Alexandria, Egypt</span>
+      <a href="mailto:hamzathecreator@gmail.com" class="btn-primary" data-en="Send an Email" data-ar="تواصل عبر البريد">Send an Email</a>
+    </footer>
+  </div>
+
+  <script>
+    const langToggle = document.getElementById('langToggle');
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    let currentLang = 'en';
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      langToggle.textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      updateThemeLabel();
+    });
+
+    function updateThemeLabel() {
+      const isDark = document.body.classList.contains('dark-mode');
+      if (currentLang === 'en') {
+        themeToggle.textContent = isDark ? 'Light' : 'Dark';
+      } else {
+        themeToggle.textContent = isDark ? 'نهاري' : 'ليلي';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      updateThemeLabel();
+    });
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const hint = btn.querySelector('.copy-hint');
+        if (!hint) return;
+        const original = hint.textContent;
+        hint.textContent = currentLang === 'en' ? 'Copied' : 'تم النسخ';
+        setTimeout(() => {
+          hint.textContent = original;
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
